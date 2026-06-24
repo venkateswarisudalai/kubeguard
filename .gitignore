@@ -1,0 +1,6 @@
+/bin/
+*.out
+.DS_Store
+
+# CI workflow excluded from git: token lacks "workflow" scope. Add via GitHub web UI.
+.github/workflows/

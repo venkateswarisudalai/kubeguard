@@ -1,0 +1,24 @@
+# A deliberately problematic Deployment — kubeguard should flag many issues.
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: web
+spec:
+  replicas: 3
+  selector:
+    matchLabels:
+      app: web
+  template:
+    metadata:
+      labels:
+        app: web
+    spec:
+      hostNetwork: true          # HIGH: shares the host network
+      containers:
+        - name: web
+          image: nginx:latest    # MEDIUM: floating :latest tag
+          securityContext:
+            privileged: true      # HIGH: full host access
+          # No resource requests/limits -> MEDIUM x2
+          # No probes -> LOW x2
+          # No runAsNonRoot / readOnlyRootFilesystem -> HIGH + LOW
